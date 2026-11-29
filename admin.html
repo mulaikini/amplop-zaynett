@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Admin — zaynett_id Amplop Lebaran</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link id="gfonts" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cinzel:wght@500;600&family=Cormorant+Garamond:ital,wght@0,600;1,500&family=Dancing+Script:wght@600&family=Fredoka:wght@600&family=Great+Vibes&family=Playfair+Display:ital,wght@0,600;1,500&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6f1ea;--panel:#fff;--ink:#3b2f2a;--muted:#8a7d72;--line:#eadfd3;--acc:#b4486e}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:13px}
+.app{display:grid;grid-template-columns:390px 1fr;height:calc(100vh - 52px)}
+.topnav{height:52px;display:flex;align-items:center;gap:8px;padding:0 14px;background:#3b2f2a;color:#fff}
+.topnav button{border:0;background:transparent;color:#e9ddd2;font:inherit;padding:8px 12px;border-radius:8px;cursor:pointer}
+.topnav button.on{background:#b4486e;color:#fff}.topnav .sp{flex:1}.topnav #who{font-size:12px;color:#cdbfb3}
+#newBadge{background:#ff4d4f;color:#fff;border-radius:999px;padding:0 7px;font-size:11px;margin-left:4px}
+#ordersView{padding:16px;max-width:1200px;margin:0 auto;height:calc(100vh - 52px);overflow:auto}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px;margin-bottom:12px}
+.stats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;cursor:pointer;font-size:12px}
+.stat b{display:block;font-size:18px}.stat.on{border-color:var(--acc);background:#fdf3f6}
+.ord{display:grid;grid-template-columns:1fr auto;gap:10px;background:#fff;border:1px solid var(--line);border-left:5px solid #ccc;border-radius:12px;padding:12px;margin-bottom:10px}
+.ord.s-baru{border-left-color:#ff4d4f}.ord.s-konfirmasi{border-left-color:#f0a020}.ord.s-produksi{border-left-color:#3b82f6}.ord.s-kirim{border-left-color:#8b5cf6}.ord.s-selesai{border-left-color:#22a06b}.ord.s-batal{border-left-color:#999;opacity:.65}
+.ord h3{margin:0 0 4px;font-size:15px}.ord .meta{color:var(--muted);font-size:12px}
+.ch{font-size:11px;font-weight:600;color:#fff;border-radius:999px;padding:2px 8px;margin-left:6px}.ch.whatsapp{background:#1faa59}.ch.shopee{background:#ee4d2d}
+.dz{display:flex;gap:6px;margin:6px 0}.dz img{width:44px;border-radius:5px;aspect-ratio:7/16;object-fit:cover}
+.ord .acts{display:flex;flex-direction:column;gap:6px;min-width:170px}
+.ord .acts select,.ord .acts a,.ord .acts button{font:inherit;font-size:12px;padding:7px 9px;border-radius:8px;border:1px solid var(--line);background:#fff;cursor:pointer;text-align:center;text-decoration:none;color:var(--ink)}
+.ord .acts .wa{background:#1faa59;color:#fff;border-color:#1faa59}
+.ord .txt{font-size:12.5px;line-height:1.55}
+#orderBanner{background:#fff4d6;border:1px solid #f0d58a;border-radius:10px;padding:8px 12px;font-size:12.5px;display:none;max-width:760px}
+#orderBanner button{font:inherit;font-size:12px;margin:2px;padding:4px 9px;border-radius:999px;border:1px solid #e0c46a;background:#fff;cursor:pointer}
+#orderBanner button.on{background:#b4486e;color:#fff;border-color:#b4486e}
+@media (max-width:760px){.ord{grid-template-columns:1fr}}
+aside{background:var(--panel);border-right:1px solid var(--line);overflow-y:auto;padding:16px 16px 40px}
+main{display:flex;flex-direction:column;align-items:center;padding:16px;gap:10px;overflow:auto}
+main>*{flex-shrink:0}
+h1{font-size:17px;margin:0 0 2px}
+.sub{color:var(--muted);margin:0 0 12px;font-size:12px}
+details{border:1px solid var(--line);border-radius:12px;margin-bottom:10px;background:#fffdfb}
+summary{padding:10px 12px;font-weight:600;cursor:pointer;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:'▾';float:right;color:var(--muted)}
+.body{padding:2px 12px 12px}
+.tabs{display:flex;gap:4px;margin-bottom:8px;flex-wrap:wrap}
+.tab{border:1px solid var(--line);background:#fff;border-radius:999px;padding:5px 11px;cursor:pointer;font:inherit;font-size:12px}
+.tab.on{background:var(--acc);border-color:var(--acc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.thumb{border:2px solid transparent;border-radius:8px;overflow:hidden;cursor:pointer;background:#eee;position:relative}
+.thumb.on{border-color:var(--acc)}
+.thumb svg{display:block;width:100%;height:auto}
+.thumb .nm{position:absolute;left:0;right:0;bottom:0;font-size:10px;background:rgba(255,255,255,.9);text-align:center;padding:2px;line-height:1.25}
+.badge{position:absolute;top:4px;left:4px;font-size:9px;font-weight:600;padding:1px 6px;border-radius:999px;color:#fff}
+.b-basic{background:#7b8794}.b-premium{background:#b4486e}.b-sultan{background:#b8902f}
+label.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:7px 0}
+label.row>span{flex:1}
+label.row output{width:38px;text-align:right;color:var(--muted);font-size:11px}
+input[type=range]{width:140px;accent-color:var(--acc)}
+input[type=text],textarea,select,input[type=number]{width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px;font:inherit;background:#fff}
+.field{margin:7px 0}.field small{color:var(--muted);display:block;margin-bottom:3px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.colors{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.colors label{display:flex;align-items:center;gap:6px;font-size:12px}
+input[type=color]{width:34px;height:26px;border:1px solid var(--line);border-radius:6px;padding:0;background:none}
+.toggles{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px}
+.toggles label,.chk{display:flex;gap:6px;align-items:center}
+.btn{border:0;border-radius:10px;padding:9px 13px;font:inherit;font-weight:600;cursor:pointer;background:#f1e7de;color:var(--ink)}
+.btn.primary{background:var(--acc);color:#fff}
+.btn:disabled{opacity:.6;cursor:wait}
+.btns{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.seg{display:flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{flex:1;border:0;background:#fff;padding:8px 6px;font:inherit;font-size:12px;cursor:pointer;line-height:1.3}
+.seg button.on{background:var(--acc);color:#fff}
+.seg button small{display:block;font-size:10px;opacity:.8}
+.note{background:#fbf3ec;border-radius:8px;padding:8px 10px;color:#6d5a4c;font-size:12px;line-height:1.5}
+.tierbox{font-size:12px;line-height:1.55}
+.tierbox b{display:inline-block;min-width:64px}
+#stageWrap{display:flex;gap:18px;align-items:flex-start;justify-content:center;flex-wrap:wrap}
+#stage{box-shadow:0 10px 40px rgba(80,50,30,.18);border-radius:3px;overflow:hidden;background:#fff;line-height:0}
+#stage svg{display:block}
+.info{color:var(--muted);font-size:12px;text-align:center;max-width:720px}
+#printArea{display:none}
+@media (max-width:900px){.app{grid-template-columns:1fr;height:auto}main{order:-1}}
+@media print{
+  body{background:#fff;margin:0}
+  .app,.topnav,#ordersView{display:none!important}
+  #printArea{display:block}
+  #printArea svg{display:block;width:297mm;height:210mm;page-break-after:always;break-after:page}
+  *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
+</style>
+<style id="pageStyle">@page{size:A4 landscape;margin:0}</style>
+</head>
+<body>
+<nav class="topnav"><b style="margin-right:10px">zaynett_id · Admin</b><button data-tab="orders" class="on">📥 Pesanan<span id="newBadge" style="display:none"></span></button><button data-tab="designer">🎨 Desainer &amp; Cetak</button><span class="sp"></span><span id="who"></span><button id="notifBtn">🔔 Notifikasi</button><button id="logout" style="display:none">Keluar</button></nav>
+<section id="ordersView">
+  <div class="card" id="fbMissing" style="display:none"><b>Firebase belum diatur.</b> Pesanan dari halaman customer belum bisa masuk ke sini secara realtime. Isi bagian <code>firebase</code> dan <code>adminEmail</code> di <code>js/config.js</code> (langkahnya ada di README.md). Sementara itu pesanan tetap masuk lewat WhatsApp/Shopee.</div>
+  <div class="card" id="loginBox" style="display:none;max-width:360px"><b>Masuk admin</b>
+    <div class="field"><small>Email</small><input type="text" id="lEmail" autocomplete="username"></div>
+    <div class="field"><small>Password</small><input type="password" id="lPass" autocomplete="current-password" style="width:100%;padding:7px 9px;border:1px solid var(--line);border-radius:8px"></div>
+    <button class="btn primary" id="loginBtn">Masuk</button><div id="lErr" style="color:#c0392b;font-size:12px;margin-top:6px"></div></div>
+  <div id="ordersBox" style="display:none">
+    <div class="stats" id="stats"></div>
+    <div class="field" style="max-width:360px"><input type="text" id="search" placeholder="Cari nama, nomor, kode…"></div>
+    <div id="orderList"></div>
+  </div>
+</section>
+<div class="app" style="display:none">
+<aside>
+  <h1>🌙 Desainer Amplop Lebaran</h1>
+  <p class="sub">zaynett_id · 18 desain · 2 ukuran · pola potong siap cetak A4</p>
+
+  <details open><summary>1. Ukuran Amplop</summary><div class="body">
+    <div class="seg" id="sizeSeg">
+      <button data-size="besar">Besar 7 × 16 cm<small>uang tanpa dilipat · 2 per A4</small></button>
+      <button data-size="kecil">Kecil 7 × 9 cm<small>uang dilipat 1× · 3 per A4</small></button>
+    </div>
+  </div></details>
+
+  <details open><summary>2. Pilih Desain</summary><div class="body">
+    <div class="seg" id="modeSeg" style="margin-bottom:8px">
+      <button data-mode="ai">🎨 Ilustrasi lukis<small>gambar Higgsfield</small></button>
+      <button data-mode="vector">✏️ Vektor<small>elemen bisa diatur</small></button>
+    </div>
+    <div class="tabs" id="catTabs"></div>
+    <div class="grid" id="tplGrid"></div>
+    <div class="btns"><button class="btn" id="shuffle">🎲 Acak variasi</button><button class="btn" id="resetCol">↺ Reset warna</button></div>
+    <div id="aiCtl">
+      <label class="row"><span>Lebar gambar (kurangi = tepi tak terpotong)</span><input type="range" data-k="squeeze" min="0.77" max="1" step="0.01"><output></output></label>
+      <label class="row"><span>Geser gambar kiri–kanan</span><input type="range" data-k="imgX" min="0" max="1" step="0.01"><output></output></label>
+      <label class="row"><span>Geser gambar atas–bawah</span><input type="range" data-k="imgY" min="0" max="1" step="0.01"><output></output></label>
+    </div>
+  </div></details>
+
+  <details><summary>3. Paket &amp; Desain</summary><div class="body tierbox" id="tierInfo"></div></details>
+
+  <details open><summary>4. Teks</summary><div class="body">
+    <div class="field"><small>Kaligrafi (Arab)</small><input type="text" data-k="text.arabic" dir="auto"></div>
+    <div class="field"><small>Judul</small><input type="text" data-k="text.title"></div>
+    <div class="field"><small>Subjudul</small><input type="text" data-k="text.subtitle"></div>
+    <div class="field"><small>Dari (tampil di depan &amp; belakang)</small><input type="text" data-k="text.from"></div>
+    <div class="two">
+      <div class="field"><small>Awalan nama</small><input type="text" data-k="text.toPrefix"></div>
+      <div class="field"><small>Nama penerima (preview)</small><input type="text" data-k="text.to"></div>
+    </div>
+    <div class="two">
+      <div class="field"><small>Font judul</small><select data-k="text.fontTitle"></select></div>
+      <div class="field"><small>Font isi</small><select data-k="text.fontBody"></select></div>
+    </div>
+    <label class="row"><span>Ukuran judul</span><input type="range" data-k="text.sizeTitle" min="50" max="180" step="2"><output></output></label>
+    <label class="row"><span>Ukuran teks isi</span><input type="range" data-k="text.sizeBody" min="22" max="80" step="1"><output></output></label>
+    <label class="row"><span>Posisi atas–bawah</span><input type="range" data-k="text.y" min="0.12" max="0.9" step="0.01"><output></output></label>
+    <label class="row"><span>Posisi kiri–kanan</span><input type="range" data-k="text.x" min="0.3" max="0.7" step="0.01"><output></output></label>
+    <div class="field"><small>Panel belakang teks</small><select data-k="text.backdrop"><option value="none">Tanpa panel</option><option value="card">Kartu</option><option value="arch">Lengkung</option></select></div>
+  </div></details>
+
+  <details><summary>5. Warna</summary><div class="body"><div class="colors" id="colors"></div></div></details>
+
+  <details><summary>6. Elemen &amp; Detail</summary><div class="body">
+    <div class="note" id="aiNote" style="margin-bottom:6px">Mode ilustrasi lukis: elemen menyatu di gambar. Pindah ke mode Vektor untuk mengatur elemen satu per satu.</div><div class="toggles" id="toggles"></div>
+    <label class="row"><span>Skala elemen</span><input type="range" data-k="scale" min="0.6" max="1.5" step="0.05"><output></output></label>
+    <label class="row"><span>Kepadatan bunga</span><input type="range" data-k="density" min="0.3" max="1.8" step="0.05"><output></output></label>
+    <label class="row"><span>Tekstur kertas</span><input type="range" data-k="texture" min="0" max="1" step="0.05"><output></output></label>
+    <label class="chk"><input type="checkbox" data-k="flip"> Cerminkan (kiri ↔ kanan)</label>
+    <label class="chk" style="margin-top:6px"><input type="checkbox" data-k="brand"> Tulis "zaynett_id" kecil di belakang</label>
+  </div></details>
+
+  <details open><summary>7. Nama Penerima &amp; Cetak</summary><div class="body">
+    <div class="field"><small>Satu nama per baris → tiap amplop dapat nama sendiri</small><textarea rows="5" data-k="names" placeholder="Kak Raka&#10;Adik Nala&#10;Om Budi"></textarea></div>
+    <div class="two">
+      <div class="field"><small>Jumlah cetak (kalau daftar kosong)</small><input type="number" min="1" max="200" data-k="copies"></div>
+      <div class="field" style="display:flex;align-items:flex-end"><label class="chk"><input type="checkbox" data-k="lines"> Garis potong &amp; lipat</label></div>
+    </div>
+    <div class="note" id="printInfo"></div>
+    <div class="btns">
+      <button class="btn primary" id="print">🖨️ Cetak A4 / PDF</button>
+      <button class="btn" id="dlFront">⬇️ PNG depan</button>
+      <button class="btn" id="dlSheet">⬇️ PNG lembar A4</button>
+    </div>
+  </div></details>
+</aside>
+<main>
+  <div id="orderBanner"></div>
+  <div class="seg" id="viewSeg" style="width:320px">
+    <button data-view="front">Tampak depan</button>
+    <button data-view="dieline">Pola potong (dieline)</button>
+  </div>
+  <div id="stageWrap"><div id="stage"></div></div>
+  <div class="info" id="info"></div>
+</main>
+</div>
+<div id="printArea"></div>
+<div id="aiDefsWrap" style="position:absolute;width:0;height:0;overflow:hidden"></div>
+
+<script src="js/config.js"></script>
+<script src="js/engine.js"></script>
+<script src="js/admin.js"></script>
+<script type="module" src="js/admin-fb.js"></script>
+</body>
+</html>
