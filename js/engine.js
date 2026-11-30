@@ -339,11 +339,18 @@ function preloadAI(ids){return Promise.all(ids.map(id=>new Promise(r=>{const im=
 function injectAIDefs(el){el.innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0"><defs>${Object.keys(AI).map(k=>`<image id="AI_${k}" width="${AIW}" height="${AIH}" href="${AI[k]}"/>`).join('')}</defs></svg>`}
 const AIBG={"F1": ["#fcc7c1", "#fbc7c1"], "F2": ["#cad4ab", "#ccd3ad"], "F3": ["#fac0b7", "#f9c0b7"], "F4": ["#f4bc7d", "#f5bf81"], "F5": ["#f1d4af", "#eed1aa"], "F6": ["#fae6c7", "#fae6c8"], "G1": ["#fdb482", "#fdb883"], "G2": ["#9dcff3", "#b0d1e1"], "G3": ["#fbad90", "#fbb094"], "G4": ["#d0b8e0", "#d4bee2"], "G5": ["#bed4e5", "#bed4e5"], "G6": ["#fba36f", "#fb915a"], "I1": ["#fee4df", "#fedede"], "I2": ["#a2b78e", "#a2b78e"], "I3": ["#fbe5bc", "#f8e3ba"], "I4": ["#fbf2de", "#fbf2de"], "I5": ["#013217", "#013116"], "I6": ["#faedd8", "#faedd8"]};
 const AIW=1140,AIH=2016;
-const AIT={F1:{y:.55},F2:{y:.38},F3:{y:.47},F4:{y:.67},F5:{y:.5,x:.6},F6:{y:.45,sq:.86},G1:{y:.38},G2:{y:.33},G3:{y:.43},G4:{y:.46},G5:{y:.35},G6:{y:.36},I1:{y:.53},I2:{y:.62},I3:{y:.53,sq:.86},I4:{y:.5,sq:.82},I5:{y:.48,sq:.86},I6:{y:.27,sq:.82}};
+const AIT={F1:{y:.55},F2:{y:.38},F3:{y:.47},F4:{y:.67},F5:{y:.5,x:.6},F6:{y:.45,sq:.86},G1:{y:.38},G2:{y:.33},G3:{y:.43},G4:{y:.46},G5:{y:.35},G6:{y:.36},I1:{y:.53},I2:{y:.62},I3:{y:.53,sq:.86},I4:{y:.5,sq:.82},I5:{y:.48,sq:.86},I6:{y:.27,sq:.82,kc:.36,ky:.17}};
 let INLINE=false;
+function aiImg(id,x,y,iw,ih){return INLINE?`<image href="${AIDATA[id]||AI[id]}" x="${f(x)}" y="${f(y)}" width="${f(iw)}" height="${f(ih)}" preserveAspectRatio="none"/>`:`<use href="#AI_${id}" transform="translate(${f(x)} ${f(y)}) scale(${f3(iw/AIW)} ${f3(ih/AIH)})"/>`}
+/* ukuran Kecil: ornamen atas & bawah utuh, bagian tengah (area teks polos) dipendekkan lalu disambung halus */
+function kecilCut(s,W,H){const id=TPL[s.tpl].id,ia=AIW*s.squeeze/AIH,ih=W/ia,rem=ih-H,c=((AIT[id]&&(AIT[id].kc||AIT[id].y))||.5)+(s.imgY-.5)*.5;return Math.max(80,Math.min(H-80,c*ih-rem/2))}
+let AIK=0;
 function aiArt(s,W,H){const id=TPL[s.tpl].id,ia=AIW*s.squeeze/AIH;let iw,ih,x,y;
- if(W/H<ia){ih=H;iw=H*ia;x=(W-iw)*s.imgX;y=0}else{iw=W;ih=W/ia;x=0;y=(H-ih)*s.imgY}
- return INLINE?`<image href="${AIDATA[id]||AI[id]}" x="${f(x)}" y="${f(y)}" width="${f(iw)}" height="${f(ih)}" preserveAspectRatio="none"/>`:`<use href="#AI_${id}" transform="translate(${f(x)} ${f(y)}) scale(${f3(iw/AIW)} ${f3(ih/AIH)})"/>`}
+ if(W/H<ia){ih=H;iw=H*ia;x=(W-iw)*s.imgX;y=0;return aiImg(id,x,y,iw,ih)}
+ iw=W;ih=W/ia;const rem=ih-H;if(rem<=2)return aiImg(id,0,0,iw,ih);
+ const cut=kecilCut(s,W,H),b=70,k='k'+(++AIK);
+ return `<defs><linearGradient id="${k}g" x1="0" y1="0" x2="0" y2="${H}" gradientUnits="userSpaceOnUse"><stop offset="${f3((cut-b)/H)}" stop-color="#fff"/><stop offset="${f3((cut+b)/H)}" stop-color="#000"/></linearGradient><mask id="${k}m" maskUnits="userSpaceOnUse" x="0" y="0" width="${W}" height="${H}"><rect width="${W}" height="${H}" fill="url(#${k}g)"/></mask><clipPath id="${k}c"><rect y="${f(cut-b)}" width="${W}" height="${f(H-cut+b)}"/></clipPath></defs>`
+  +`<g clip-path="url(#${k}c)">${aiImg(id,0,-rem,iw,ih)}</g><g mask="url(#${k}m)">${aiImg(id,0,0,iw,ih)}</g>`}
 const isAI=s=>s.mode==='ai'&&!!AI[TPL[s.tpl].id];
 
 /* ================= state ================= */
@@ -352,7 +359,7 @@ const FONTMETA={'Great Vibes':{w:400,script:1},'Dancing Script':{w:600,script:1}
 const TEXTBASE={fontTitle:'Great Vibes',fontBody:'Cinzel',sizeTitle:120,sizeBody:44,y:.45,x:.5,backdrop:'none'};
 const st={mode:'ai',squeeze:1,imgX:.5,imgY:.5,tpl:0,size:'besar',view:'front',cat:'flower',seed:1,scale:1,density:1,texture:.3,flip:false,brand:true,pal:{},toggles:{},names:'',copies:6,lines:true,
  text:Object.assign({arabic:'عيد مبارك',title:'Selamat Hari Raya',subtitle:'Idul Fitri 1448 H',from:'Keluarga Besar Pratama',toPrefix:'Untuk',to:'Kak Raka'},TEXTBASE)};
-function applyTplDefaults(s,i){const T=TPL[i],a=AIT[T.id]||{};s.tpl=i;s.pal={};s.toggles={};s.seed=1;s.texture=s.mode==='ai'?0:(T.tex??.3);Object.assign(s.text,TEXTBASE,T.txt||{});s.squeeze=a.sq||1;s.imgX=.5;s.imgY=.5;if(s.mode==='ai'){if(a.y!=null)s.text.y=a.y;s.text.x=a.x||.5;s.text.backdrop='none'}}
+function applyTplDefaults(s,i){const T=TPL[i],a=AIT[T.id]||{};s.tpl=i;s.pal={};s.toggles={};s.seed=1;s.texture=s.mode==='ai'?0:(T.tex??.3);Object.assign(s.text,TEXTBASE,T.txt||{});s.squeeze=a.sq||1;s.imgX=.5;s.imgY=.5;if(s.mode==='ai'){if(a.y!=null)s.text.y=a.y;if(s.size==='kecil'){const d=dims(s);s.text.y=a.ky||+((kecilCut(s,d.W,d.H)+0)/d.H).toFixed(2)}s.text.x=a.x||.5;s.text.backdrop='none'}}
 applyTplDefaults(st,0);
 
 function dims(s){const z=SIZES[s.size];return{W:1000,H:Math.round(1000*z.h/z.w)}}
@@ -368,7 +375,7 @@ function palette(s){const T=TPL[s.tpl],o=s.pal,P={...BASE,...T.pal,...o};
 /* ================= text layout ================= */
 const MC=document.createElement('canvas').getContext('2d');
 function fontStr(it,size){return `${it.it?'italic ':''}${it.it?500:it.w} ${size}px "${it.font}"`}
-function textItems(s,name){const t=s.text,k=s.size==='kecil'?.8:1,it=[];
+function textItems(s,name){const t=s.text,k=s.size==='kecil'?.66:1,it=[];
  const push=(str,font,size,col,ex={})=>{if(str&&String(str).trim())it.push({s:String(str).trim(),font,size:size*k,col,w:FONTMETA[font].w,...ex})};
  push(t.arabic,'Amiri',t.sizeTitle*.72,'accent');
  push(t.title,t.fontTitle,t.sizeTitle,'accent');

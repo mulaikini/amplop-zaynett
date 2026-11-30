@@ -145,8 +145,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="toast" id="toast"></div>
 <div id="aiDefsWrap" style="position:absolute;width:0;height:0;overflow:hidden"></div>
 
-<script src="js/config.js?v=20261130e"></script>
-<script src="js/engine.js?v=20261130e"></script>
+<script src="js/config.js?v=20261130f"></script>
+<script src="js/engine.js?v=20261130f"></script>
 <script type="module">
   const C = window.ZN_CONFIG;
   if (C.firebase && C.firebase.apiKey) {
@@ -156,6 +156,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     window.ZNsave = async (o) => (await addDoc(collection(db, 'orders'), { ...o, status: 'baru', createdAt: serverTimestamp() })).id;
   }
 </script>
-<script src="js/customer.js?v=20261130e"></script>
+<script src="js/customer.js?v=20261130f"></script>
 </body>
 </html>

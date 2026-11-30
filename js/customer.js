@@ -33,14 +33,14 @@ function pick(id){const p=P(),t=TPL[idx(id)],si=ord.sel.findIndex(d=>d.id===id);
 function chips(){$('#chips').innerHTML=ord.sel.map((d,i)=>`<span class="chip ${i===ord.active?'act':''}" data-i="${i}">${i+1}. ${TPL[idx(d.id)].name}<i data-x="${i}">×</i></span>`).join('');
  $('#chips').querySelectorAll('.chip').forEach(c=>c.onclick=e=>{const x=e.target.dataset.x;if(x!==undefined){ord.sel.splice(+x,1);if(ord.active>=ord.sel.length)ord.active=Math.max(0,ord.sel.length-1)}else ord.active=+c.dataset.i;all()})}
 function stFor(d){st.mode='ai';st.size=ord.size;applyTplDefaults(st,idx(d.id));
- Object.assign(st.text,{arabic:txt.arabic,title:txt.title,subtitle:txt.subtitle,from:txt.from,fontTitle:txt.fontTitle,y:d.y,toPrefix:P().names?'Untuk':''});}
+ Object.assign(st.text,{arabic:txt.arabic,title:txt.title,subtitle:txt.subtitle,from:txt.from,fontTitle:txt.fontTitle,toPrefix:P().names?'Untuk':''});const yy=ord.size==='kecil'?d.yk:d.y;if(yy!=null)st.text.y=yy;}
 function preview(){const d=ord.sel[ord.active],z=SIZES[ord.size];
  if(!d){$('#stage').innerHTML='<p class="hint" style="padding:40px 10px">Pilih desain dulu ✨</p>';$('#prevInfo').textContent='';return}
  stFor(d);const nm=P().names?(names()[0]||'Nama Penerima'):'';const w=ord.size==='besar'?220:300;
  const inn=ord.side==='front'?frontInner(st,nm):backInner(st);
  $('#stage').innerHTML=wrapSVG(inn,`width="${w}" height="${Math.round(w*z.h/z.w)}"`);
  const T=TPL[idx(d.id)];$('#prevInfo').textContent=`${T.name} · ${TIERS[T.tier]} · ${z.label}`;
- $('#tY').value=d.y}
+ $('#tY').value=st.text.y}
 function sum(){const p=P(),n=Math.max(1,+$('#count').value||1),aq=Math.max(0,+$('#addonQty').value||0);
  $('#sum').innerHTML=`<div class="row"><span>Paket ${p.name} × ${n}</span><span>${qtyAll()} amplop</span></div><div class="row"><span>${SIZES[ord.size].label}</span><span>${ord.sel.length}/${p.designs} desain</span></div>${aq?`<div class="row"><span>${AD.name} × ${aq}</span><span></span></div>`:''}<div class="row tot"><span>💬 Via WhatsApp</span><span>${rp(total('wa'))}</span></div><div class="row" style="font-weight:600"><span>🛒 Via Shopee</span><span>${rp(total('shopee'))}</span></div><p class="hint">Lebih hemat ${rp(total('shopee')-total('wa'))} kalau pesan lewat WhatsApp. Belum termasuk ongkir.</p>`}
 function namesBox(){$('#namesBox').style.display=P().names?'':'none';const n=names().length,q=qtyAll();$('#nameCount').textContent=`${n}/${q}`}
@@ -59,7 +59,7 @@ function validate(){const e=[],p=P();
  $('#err').textContent=e.join(' · ');return !e.length}
 function buildOrder(channel){const p=P(),n=Math.max(1,+$('#count').value||1);
  return{code:code(),name:$('#cName').value.trim(),phone:waNum($('#cPhone').value),city:$('#cCity').value.trim(),note:$('#cNote').value.trim(),needDate:$('#cDate').value||'',
-  channel,package:ord.pkg,size:ord.size,count:n,qty:p.qty*n,designs:ord.sel.map(d=>({id:d.id,y:+(+d.y).toFixed(2)})),
+  channel,package:ord.pkg,size:ord.size,count:n,qty:p.qty*n,designs:ord.sel.map(d=>{stFor(d);return{id:d.id,y:+(+st.text.y).toFixed(2)}}),
   text:{arabic:txt.arabic,title:txt.title,subtitle:txt.subtitle,from:txt.from,fontTitle:txt.fontTitle},names:p.names?names().slice(0,200):[],
   addon:Math.max(0,+$('#addonQty').value||0),total:total(channel==='shopee'?'shopee':'wa')}}
 function summaryText(o){const p=PK[o.package];return [`*Pesanan Amplop Lebaran — ${o.code}*`,`Nama: ${o.name}`,`No. WA: ${o.phone}`,o.city?`Kota: ${o.city}`:'',
@@ -91,7 +91,7 @@ $('#addonLbl').textContent=`${AD.name} (${rp(AD.price.wa)}/buku)`;$('#addonDesc'
 const bind=(id,k)=>$(id).addEventListener('input',e=>{txt[k]=e.target.value;preview()});
 bind('#tTitle','title');bind('#tSub','subtitle');bind('#tFrom','from');
 $('#tArabic').onchange=e=>{txt.arabic=e.target.value;preview()};$('#tFont').onchange=e=>{txt.fontTitle=e.target.value;preview()};
-$('#tY').addEventListener('input',e=>{const d=ord.sel[ord.active];if(d){d.y=+e.target.value;preview()}});
+$('#tY').addEventListener('input',e=>{const d=ord.sel[ord.active];if(d){d[ord.size==='kecil'?'yk':'y']=+e.target.value;preview()}});
 $('#names').addEventListener('input',()=>{namesBox();preview()});
 ['#count','#addonQty'].forEach(i=>$(i).addEventListener('input',()=>{namesBox();sum()}));
 document.querySelectorAll('#sizeSeg button').forEach(b=>b.onclick=()=>{ord.size=b.dataset.size;all()});
