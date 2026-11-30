@@ -7,12 +7,12 @@ const idx=id=>TPL.findIndex(t=>t.id===id);
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('on'),2200)};
 const names=()=>$('#names').value.split('\n').map(x=>x.trim()).filter(Boolean);
 const P=()=>PK[ord.pkg];
-const unitPrice=()=>P().price[ord.size];
-const total=()=>unitPrice()*Math.max(1,+$('#count').value||1)+AD.price*Math.max(0,+$('#addonQty').value||0);
+const unitPrice=(ch='wa')=>P().price[ord.size][ch];
+const total=(ch='wa')=>unitPrice(ch)*Math.max(1,+$('#count').value||1)+AD.price[ch]*Math.max(0,+$('#addonQty').value||0);
 const qtyAll=()=>P().qty*Math.max(1,+$('#count').value||1);
 
 /* ---------- render bits ---------- */
-function pkgs(){$('#pkgs').innerHTML=Object.entries(PK).map(([k,p])=>`<button data-p="${k}" class="${ord.pkg===k?'on':''}"><b>${p.name}</b><div class="pr">${rp(p.price[ord.size])}</div><small>${p.desc}</small></button>`).join('');
+function pkgs(){$('#pkgs').innerHTML=Object.entries(PK).map(([k,p])=>`<button data-p="${k}" class="${ord.pkg===k?'on':''}"><b>${p.name}</b><div class="pr">${rp(p.price[ord.size].wa)} <span style="font-weight:400;font-size:11px;color:#1faa59">via WA</span></div><small style="margin-bottom:3px">Shopee: ${rp(p.price[ord.size].shopee)}</small><small>${p.desc}</small></button>`).join('');
  $('#pkgs').querySelectorAll('button').forEach(b=>b.onclick=()=>{ord.pkg=b.dataset.p;fitSel();all()})}
 function fitSel(){const p=P();ord.sel=ord.sel.filter(d=>p.tiers.includes(TPL[idx(d.id)].tier)).slice(0,p.designs);if(ord.active>=ord.sel.length)ord.active=Math.max(0,ord.sel.length-1)}
 function cats(){$('#cats').innerHTML=CATS.map(([k,l])=>`<button class="tab ${ord.cat===k?'on':''}" data-c="${k}">${l}</button>`).join('');
@@ -42,7 +42,7 @@ function preview(){const d=ord.sel[ord.active],z=SIZES[ord.size];
  const T=TPL[idx(d.id)];$('#prevInfo').textContent=`${T.name} · ${TIERS[T.tier]} · ${z.label}`;
  $('#tY').value=d.y}
 function sum(){const p=P(),n=Math.max(1,+$('#count').value||1),aq=Math.max(0,+$('#addonQty').value||0);
- $('#sum').innerHTML=`<div class="row"><span>Paket ${p.name} × ${n}</span><b>${rp(unitPrice()*n)}</b></div><div class="row"><span>${qtyAll()} amplop · ${SIZES[ord.size].label}</span><span>${ord.sel.length}/${p.designs} desain</span></div>${aq?`<div class="row"><span>${AD.name} × ${aq}</span><b>${rp(AD.price*aq)}</b></div>`:''}<div class="row tot"><span>Total</span><span>${rp(total())}</span></div><p class="hint">Belum termasuk ongkir.</p>`}
+ $('#sum').innerHTML=`<div class="row"><span>Paket ${p.name} × ${n}</span><span>${qtyAll()} amplop</span></div><div class="row"><span>${SIZES[ord.size].label}</span><span>${ord.sel.length}/${p.designs} desain</span></div>${aq?`<div class="row"><span>${AD.name} × ${aq}</span><span></span></div>`:''}<div class="row tot"><span>💬 Via WhatsApp</span><span>${rp(total('wa'))}</span></div><div class="row" style="font-weight:600"><span>🛒 Via Shopee</span><span>${rp(total('shopee'))}</span></div><p class="hint">Lebih hemat ${rp(total('shopee')-total('wa'))} kalau pesan lewat WhatsApp. Belum termasuk ongkir.</p>`}
 function namesBox(){$('#namesBox').style.display=P().names?'':'none';const n=names().length,q=qtyAll();$('#nameCount').textContent=`${n}/${q}`}
 function all(){pkgs();document.querySelectorAll('#sizeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.size===ord.size));
  document.querySelectorAll('#sideSeg button').forEach(b=>b.classList.toggle('on',b.dataset.side===ord.side));
@@ -61,7 +61,7 @@ function buildOrder(channel){const p=P(),n=Math.max(1,+$('#count').value||1);
  return{code:code(),name:$('#cName').value.trim(),phone:waNum($('#cPhone').value),city:$('#cCity').value.trim(),note:$('#cNote').value.trim(),needDate:$('#cDate').value||'',
   channel,package:ord.pkg,size:ord.size,count:n,qty:p.qty*n,designs:ord.sel.map(d=>({id:d.id,y:+(+d.y).toFixed(2)})),
   text:{arabic:txt.arabic,title:txt.title,subtitle:txt.subtitle,from:txt.from,fontTitle:txt.fontTitle},names:p.names?names().slice(0,200):[],
-  addon:Math.max(0,+$('#addonQty').value||0),total:total()}}
+  addon:Math.max(0,+$('#addonQty').value||0),total:total(channel==='shopee'?'shopee':'wa')}}
 function summaryText(o){const p=PK[o.package];return [`*Pesanan Amplop Lebaran — ${o.code}*`,`Nama: ${o.name}`,`No. WA: ${o.phone}`,o.city?`Kota: ${o.city}`:'',
  `Paket: ${p.name} × ${o.count} (${o.qty} amplop, ${SIZES[o.size].label})`,`Desain: ${o.designs.map(d=>`${d.id} ${TPL[idx(d.id)].name}`).join(', ')}`,
  `Tulisan: ${o.text.title} / ${o.text.subtitle}${o.text.arabic?' / '+o.text.arabic:''}`,`Dari: ${o.text.from}`,
@@ -87,7 +87,7 @@ function done(o,saved){const p=PK[o.package];let h=`<h2 style="margin:0 0 4px">�
 /* ---------- init ---------- */
 injectAIDefs($('#aiDefsWrap'));
 $('#tTitle').value=txt.title;$('#tSub').value=txt.subtitle;$('#tFont').value=txt.fontTitle;
-$('#addonLbl').textContent=`${AD.name} (${rp(AD.price)}/buku)`;$('#addonDesc').textContent=`Tambahan: ${AD.name} — ${AD.desc}.`;
+$('#addonLbl').textContent=`${AD.name} (${rp(AD.price.wa)}/buku)`;$('#addonDesc').textContent=`Tambahan: ${AD.name} — ${AD.desc}.`;
 const bind=(id,k)=>$(id).addEventListener('input',e=>{txt[k]=e.target.value;preview()});
 bind('#tTitle','title');bind('#tSub','subtitle');bind('#tFrom','from');
 $('#tArabic').onchange=e=>{txt.arabic=e.target.value;preview()};$('#tFont').onchange=e=>{txt.fontTitle=e.target.value;preview()};

@@ -22,18 +22,19 @@ window.ZN_CONFIG = {
   },
 
 
-  /* Harga = (3 × HPP + Rp1.250) ÷ 0,9  (admin Shopee 10%)
+  /* Harga Shopee  = (3 × HPP + Rp1.250) ÷ 0,9  (sudah menanggung admin Shopee 10%)
+     Harga WhatsApp = 3 × HPP                    (tanpa potongan admin → lebih murah ±11%)
      HPP per amplop: Besar ±Rp2.375 (kertas Rp525 + tinta ±Rp1.800 + lem)
                      Kecil ±Rp1.600 (kertas Rp350 + tinta ±Rp1.200 + lem)   */
   packages: {
     basic:   { name: 'Basic',       qty: 10, designs: 1, tiers: ['basic'],                     names: false,
-               price: { besar: 83900,  kecil: 58900 },  desc: '10 amplop · 1 desain · nama keluarga · plastik OPP + stiker segel' },
+               price: { besar: { wa: 74900,  shopee: 83900 },  kecil: { wa: 51900,  shopee: 58900 } },  desc: '10 amplop · 1 desain · nama keluarga · plastik OPP + stiker segel' },
     premium: { name: 'Premium Box', qty: 15, designs: 3, tiers: ['basic', 'premium'],          names: false,
-               price: { besar: 145900, kecil: 106900 }, desc: '15 amplop · 3 desain · box + pita + kartu ucapan' },
+               price: { besar: { wa: 129900, shopee: 145900 }, kecil: { wa: 94900,  shopee: 106900 } }, desc: '15 amplop · 3 desain · box + pita + kartu ucapan' },
     sultan:  { name: 'Sultan',      qty: 20, designs: 4, tiers: ['basic', 'premium', 'sultan'], names: true,
-               price: { besar: 209900, kecil: 158900 }, desc: '20 amplop · 4 desain bebas · nama penerima tiap amplop · hard box + kartu QR ucapan' }
+               price: { besar: { wa: 187900, shopee: 209900 }, kecil: { wa: 141900, shopee: 158900 } }, desc: '20 amplop · 4 desain bebas · nama penerima tiap amplop · hard box + kartu QR ucapan' }
   },
   addons: {
-    bukuTHR: { name: 'Buku THR Anak', price: 14900, desc: 'catat THR, target menabung, mewarnai' }
+    bukuTHR: { name: 'Buku THR Anak', price: { wa: 12900, shopee: 14900 }, desc: 'catat THR, target menabung, mewarnai' }
   }
 };
