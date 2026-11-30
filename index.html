@@ -61,7 +61,7 @@ input[type=range]{width:100%;accent-color:var(--acc)}
 .code{font-size:26px;font-weight:700;letter-spacing:2px;text-align:center;background:#fdf3f6;border-radius:12px;padding:10px;margin:10px 0;color:var(--acc)}
 .box ol{padding-left:18px;line-height:1.7;margin:8px 0}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
-@media (max-width:900px){.wrap{grid-template-columns:1fr}.prev{position:static;order:-1}.pk{grid-template-columns:1fr}}
+@media (max-width:900px){.wrap{grid-template-columns:1fr}.prev{position:static;order:0}.pk{grid-template-columns:1fr}.stage svg{width:62%!important;height:auto!important}}
 </style>
 </head>
 <body>
@@ -145,8 +145,8 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
 <div class="toast" id="toast"></div>
 <div id="aiDefsWrap" style="position:absolute;width:0;height:0;overflow:hidden"></div>
 
-<script src="js/config.js?v=20261130d"></script>
-<script src="js/engine.js?v=20261130d"></script>
+<script src="js/config.js?v=20261130e"></script>
+<script src="js/engine.js?v=20261130e"></script>
 <script type="module">
   const C = window.ZN_CONFIG;
   if (C.firebase && C.firebase.apiKey) {
@@ -156,6 +156,6 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:20px}
     window.ZNsave = async (o) => (await addDoc(collection(db, 'orders'), { ...o, status: 'baru', createdAt: serverTimestamp() })).id;
   }
 </script>
-<script src="js/customer.js?v=20261130d"></script>
+<script src="js/customer.js?v=20261130e"></script>
 </body>
 </html>
