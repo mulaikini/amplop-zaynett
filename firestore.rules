@@ -13,7 +13,7 @@ service cloud.firestore {
         && request.resource.data.createdAt == request.time;
       // Hanya admin yang boleh membaca, mengubah status, dan menghapus
       allow read, update, delete: if request.auth != null
-        && request.auth.token.email == 'GANTI_DENGAN_EMAIL_ADMIN@gmail.com';
+        && request.auth.token.email == 'mulaikini24@gmail.com';
     }
   }
 }

@@ -9,17 +9,18 @@ window.ZN_CONFIG = {
   shopeeLinks: { basic: '', premium: '', sultan: '' },
 
   // email akun admin di Firebase Authentication (harus sama dengan di firestore.rules)
-  adminEmail: '',
+  adminEmail: 'mulaikini24@gmail.com',
 
   // tempel dari Firebase Console > Project settings > Your apps > Web app > Config
   firebase: {
-    apiKey: '',
-    authDomain: '',
-    projectId: '',
-    storageBucket: '',
-    messagingSenderId: '',
-    appId: ''
+    apiKey: 'AIzaSyANfTIGgx5pdzaY1SjVRafsVuPbbkU8Qtc',
+    authDomain: 'zaynett-amplop.firebaseapp.com',
+    projectId: 'zaynett-amplop',
+    storageBucket: 'zaynett-amplop.firebasestorage.app',
+    messagingSenderId: '1027272090764',
+    appId: '1:1027272090764:web:fe10b36a699268b6de87a9'
   },
+
 
   /* Harga = (3 × HPP + Rp1.250) ÷ 0,9  (admin Shopee 10%)
      HPP per amplop: Besar ±Rp2.375 (kertas Rp525 + tinta ±Rp1.800 + lem)
