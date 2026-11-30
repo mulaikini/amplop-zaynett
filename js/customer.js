@@ -68,8 +68,10 @@ function summaryText(o){const p=PK[o.package];return [`*Pesanan Amplop Lebaran �
  o.names.length?`Nama penerima (${o.names.length}): ${o.names.join(', ')}`:'',o.addon?`${AD.name}: ${o.addon}`:'',
  o.needDate?`Dibutuhkan: ${o.needDate}`:'',o.note?`Catatan: ${o.note}`:'',`Total: ${rp(o.total)} (belum ongkir)`].filter(Boolean).join('\n')}
 async function submit(channel,btn){if(!validate()){toast('Lengkapi dulu ya 🙏');return}
- const o=buildOrder(channel);btn.disabled=true;const old=btn.textContent;btn.textContent='⏳ Menyimpan…';let saved=false;
- try{if(window.ZNsave){await window.ZNsave(o);saved=true}}catch(e){console.warn(e)}
+ const o=buildOrder(channel);btn.disabled=true;const old=btn.textContent;btn.textContent='⏳ Menyimpan…';let saved=false,why='';
+ for(let i=0;i<20&&!window.ZNsave&&C.firebase&&C.firebase.apiKey;i++)await new Promise(r=>setTimeout(r,250));
+ try{if(window.ZNsave){await window.ZNsave(o);saved=true}else why='modul database belum termuat'}catch(e){console.warn(e);why=e.code||e.message}
+ o._why=why;
  btn.disabled=false;btn.textContent=old;done(o,saved)}
 function done(o,saved){const p=PK[o.package];let h=`<h2 style="margin:0 0 4px">🎉 Pesanan dibuat!</h2><p class="hint">Simpan kode ini:</p><div class="code">${o.code}</div>`;
  if(o.channel==='whatsapp'){const url=`https://wa.me/${C.waNumber}?text=${encodeURIComponent(summaryText(o))}`;
@@ -77,7 +79,7 @@ function done(o,saved){const p=PK[o.package];let h=`<h2 style="margin:0 0 4px">�
  else{const url=(C.shopeeLinks[o.package]||C.shopeeUrl);
   h+=`<ol><li>Buka produk <b>Amplop Lebaran ${p.name}</b> di Shopee.</li><li>Pilih varian <b>${SIZES[o.size].label}</b>, jumlah <b>${o.count}</b>, lalu checkout.</li><li>Tulis kode <b>${o.code}</b> di <i>Pesan untuk Penjual</i> (atau kirim lewat chat Shopee).</li></ol>
   <button class="btn ghost" id="cp">📋 Salin kode</button><a class="btn sp" href="${url}" target="_blank" rel="noopener">🛒 Buka Shopee zaynett_id</a>`}
- h+=`<p class="hint">Admin akan menghubungi <b>${o.phone}</b> untuk konfirmasi desain sebelum dicetak.${saved?'':' (Catatan: data belum tersimpan otomatis, pastikan kamu mengirim kode/pesan ini.)'}</p><button class="btn ghost" id="close">Tutup</button>`;
+ h+=`<p class="hint">Admin akan menghubungi <b>${o.phone}</b> untuk konfirmasi desain sebelum dicetak.${saved?'':' (Catatan: data belum tersimpan otomatis${o._why?' — '+o._why:''}, pastikan kamu mengirim kode/pesan ini.)'}</p><button class="btn ghost" id="close">Tutup</button>`;
  $('#mbox').innerHTML=h;$('#modal').classList.add('on');
  $('#close').onclick=()=>$('#modal').classList.remove('on');
  const cp=$('#cp');if(cp)cp.onclick=()=>{navigator.clipboard.writeText(o.code).then(()=>toast('Kode disalin'))}}
