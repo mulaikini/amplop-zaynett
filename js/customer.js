@@ -76,8 +76,8 @@ async function submit(channel,btn){if(!validate()){toast('Lengkapi dulu ya 🙏'
 function done(o,saved){const p=PK[o.package];let h=`<h2 style="margin:0 0 4px">🎉 Pesanan dibuat!</h2><p class="hint">Simpan kode ini:</p><div class="code">${o.code}</div>`;
  if(o.channel==='whatsapp'){const url=`https://wa.me/${C.waNumber}?text=${encodeURIComponent(summaryText(o))}`;
   h+=`<p>Tinggal satu langkah: kirim pesananmu ke WhatsApp kami.</p><a class="btn wa" href="${url}" target="_blank" rel="noopener">💬 Kirim ke WhatsApp</a>`}
- else{const url=(C.shopeeLinks[o.package]||C.shopeeUrl);
-  h+=`<ol><li>Buka produk <b>Amplop Lebaran ${p.name}</b> di Shopee.</li><li>Pilih varian <b>${SIZES[o.size].label}</b>, jumlah <b>${o.count}</b>, lalu checkout.</li><li>Tulis kode <b>${o.code}</b> di <i>Pesan untuk Penjual</i> (atau kirim lewat chat Shopee).</li></ol>
+ else{const url=(C.shopeeProduct||C.shopeeLinks[o.package]||C.shopeeUrl),V=C.shopeeVariant||{};
+  h+=`<ol><li>Buka produk <b>Amplop Lebaran Custom zaynett_id</b> di Shopee.</li><li>Pilih variasi <b>Paket: ${V[o.package]||p.name}</b> dan <b>Ukuran: ${V[o.size]||SIZES[o.size].label}</b>, jumlah <b>${o.count}</b>, lalu checkout.</li><li>Tulis kode <b>${o.code}</b> di <i>Pesan untuk Penjual</i> (atau kirim lewat chat Shopee).</li></ol>
   <button class="btn ghost" id="cp">📋 Salin kode</button><a class="btn sp" href="${url}" target="_blank" rel="noopener">🛒 Buka Shopee zaynett_id</a>`}
  h+=`<p class="hint">Admin akan menghubungi <b>${o.phone}</b> untuk konfirmasi desain sebelum dicetak.${saved?'':' (Catatan: data belum tersimpan otomatis'+(o._why?' — '+o._why:'')+', pastikan kamu mengirim kode/pesan ini.)'}</p><button class="btn ghost" id="close">Tutup</button>`;
  $('#mbox').innerHTML=h;$('#modal').classList.add('on');

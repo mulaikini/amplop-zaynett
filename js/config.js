@@ -5,7 +5,10 @@ window.ZN_CONFIG = {
   brand: 'zaynett_id',
   waNumber: '628981900372',                 // nomor WhatsApp Bisnis (format 62...)
   shopeeUrl: 'https://shopee.co.id/zaynett_id',
-  // link produk Shopee per paket (kosongkan = pakai link toko di atas)
+  // link 1 listing Shopee (variasi Paket × Ukuran). Isi setelah produk tayang; kosong = link toko di atas
+  shopeeProduct: '',
+  // nama variasi persis seperti di Shopee
+  shopeeVariant: { basic: 'Basic', premium: 'Premium Box', sultan: 'Sultan', besar: 'Besar 7x16', kecil: 'Kecil 7x9' },
   shopeeLinks: { basic: '', premium: '', sultan: '' },
 
   // email akun admin di Firebase Authentication (harus sama dengan di firestore.rules)
