@@ -6,7 +6,7 @@ window.ZN_CONFIG = {
   waNumber: '628981900372',                 // nomor WhatsApp Bisnis (format 62...)
   shopeeUrl: 'https://shopee.co.id/zaynett_id',
   // link 1 listing Shopee (variasi Paket × Ukuran). Isi setelah produk tayang; kosong = link toko di atas
-  shopeeProduct: '',
+  shopeeProduct: 'https://shopee.co.id/Amplop-Lebaran-Custom-Nama-Premium-Angpao-THR-Idul-Fitri-2027-Desain-Lukis-Box-Hampers-Isi-10-20-i.27433566.54722442131',
   // nama variasi persis seperti di Shopee
   shopeeVariant: { basic: 'Basic', premium: 'Premium Box', sultan: 'Sultan', besar: 'Besar 7x16', kecil: 'Kecil 7x9' },
   shopeeLinks: { basic: '', premium: '', sultan: '' },
